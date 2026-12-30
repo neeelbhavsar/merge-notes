@@ -38,7 +38,7 @@ test("breaking changes need a real statement", () => {
   assert.ok(breaking({ title: "feat(api)!: drop v1" }));
   assert.ok(breaking({ body: "## Breaking changes\nRemoves /v1" }));
   assert.ok(breaking({ body: "x\n\nBREAKING CHANGE: y" }));
-  for (const body of ["## Breaking changes\nNone", "## Breaking changes\n- N/A.", "## Breaking changes\n\n## Next\nx", null]) {
+  for (const body of ["## Breaking changes\nNone", "## Breaking changes\n- N/A.", "## Breaking changes\nNone\n\nCloses #31", "## Breaking changes\n\n## Next\nx", null]) {
     assert.ok(!breaking({ body }), String(body));
   }
 });

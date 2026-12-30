@@ -135,7 +135,8 @@ function listNames(names: string[]): string {
 export function getAlerts(pr: PRDetail): string[] {
   const alerts: string[] = [];
 
-  const section = getSection(pr.body, /^breaking( changes?)?\b/i);
+  // Only the first line counts: "None" is often followed by unrelated text such as "Closes #12".
+  const section = getSection(pr.body, /^breaking( changes?)?\b/i).split("\n")[0];
   const declaresBreaking =
     /^\w+(\([^)]*\))?!:/.test(pr.title) ||
     /^BREAKING[ -]CHANGE:/m.test(pr.body || "") ||
