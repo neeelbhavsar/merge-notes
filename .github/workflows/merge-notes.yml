@@ -1,0 +1,31 @@
+name: Merge Notes
+
+on:
+  # "_target" lets merged PRs from forks read the secrets. This is safe here because
+  # the workflow never checks out or runs code from the PR. Keep it that way.
+  pull_request_target:
+    types: [closed]
+  workflow_dispatch:
+    inputs:
+      pr-number:
+        description: PR number to sync
+        required: true
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: merge-notes-${{ github.event.pull_request.number || inputs.pr-number }}
+
+jobs:
+  sync:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: neeelbhavsar/merge-notes@main
+        with:
+          notion-token: ${{ secrets.NOTION_TOKEN }}
+          notion-database-id: ${{ secrets.NOTION_DATABASE_ID }}
+          pr-number: ${{ github.event.pull_request.number || inputs.pr-number }}
