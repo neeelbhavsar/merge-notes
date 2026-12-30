@@ -11,7 +11,7 @@ Each PR gets one Notion page with its description, files grouped by area, a shor
    - Add the secrets `NOTION_TOKEN` and `NOTION_DATABASE_ID` (an ID or the database URL).
    - Copy `templates/merge-notes.yml` to `.github/workflows/`.
    - Optional: copy `templates/pull_request_template.md` to `.github/`.
-3. Merge a PR. To sync an older one, open Actions > Merge Notes > Run workflow and enter its number.
+3. Merge a PR. To sync an older one, or one from a fork (GitHub does not share secrets with those), open Actions > Merge Notes > Run workflow and enter its number.
 
 ## Web app
 

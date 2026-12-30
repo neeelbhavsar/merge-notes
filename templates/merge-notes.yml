@@ -2,9 +2,7 @@
 name: Merge Notes
 
 on:
-  # "_target" lets merged PRs from forks read the secrets. This is safe here because
-  # the workflow never checks out or runs code from the PR. Keep it that way.
-  pull_request_target:
+  pull_request:
     types: [closed]
   workflow_dispatch:
     inputs:
@@ -21,7 +19,11 @@ concurrency:
 
 jobs:
   sync:
-    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged
+    # GitHub does not give secrets to PRs from forks, so those are skipped here.
+    # Sync them with Actions > Merge Notes > Run workflow.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.merged && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
