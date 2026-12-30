@@ -6,10 +6,10 @@
 
 Free, rule-based, and no AI. Your code goes only to your own Notion.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-6c63ff.svg)](LICENSE)
-![Node 24](https://img.shields.io/badge/Node-24-339933?logo=nodedotjs&logoColor=white)
-![Next.js 16](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)
-![No AI](https://img.shields.io/badge/AI-none-00c2a8)
+[![License: MIT](docs/badges/license.svg)](LICENSE)
+![Node 24](docs/badges/node.svg)
+![Next.js 16](docs/badges/nextjs.svg)
+![No AI](docs/badges/no-ai.svg)
 
 [Automatic sync](#-automatic-sync) · [Web app](#-web-app) · [What you get](#-what-you-get) · [FAQ](#-faq)
 
