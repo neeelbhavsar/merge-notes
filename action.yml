@@ -1,0 +1,28 @@
+name: Merge Notes
+description: Document a pull request in a Notion database. Rule-based, no AI.
+inputs:
+  notion-token:
+    description: Notion token with access to the database
+    required: true
+  notion-database-id:
+    description: Notion database ID or URL
+    required: true
+  pr-number:
+    description: Pull request to sync. Defaults to the one that triggered the workflow.
+    default: ${{ github.event.pull_request.number }}
+  github-token:
+    description: Token used to read the pull request
+    default: ${{ github.token }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 24
+    - shell: bash
+      run: node "$GITHUB_ACTION_PATH/scripts/sync-pr.mts"
+      env:
+        NOTION_TOKEN: ${{ inputs.notion-token }}
+        NOTION_DATABASE_ID: ${{ inputs.notion-database-id }}
+        PR_NUMBER: ${{ inputs.pr-number }}
+        GITHUB_TOKEN: ${{ inputs.github-token }}
